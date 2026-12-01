@@ -1,0 +1,9 @@
+Question: Say hello to a Makola Market trader in one polite sentence.
+==================================================
+
+--- Step 1 ---
+Thought: The user wants a polite greeting to a Makola Market trader. No calculation or lookup needed.  
+Action: finish  
+Action Input: Good morning, respected trader of Makola Market!
+
+[Finished in 1 steps]

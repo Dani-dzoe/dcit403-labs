@@ -1,0 +1,17 @@
+Question: I have GHS 1,200. I want 4 bags of rice at GHS 185 each and 3 gallons of oil at GHS 95 each. How much will I have left?
+==================================================
+Observation: Error (litellm.BadRequestError: GroqException - {"error":{"message":"Tool choice is none, but model called a tool","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"assistant\", \"arguments\": {\"Thought\":\"Compute total cost: 4*185 + 3*95 = 740 + 285 = 1025. Subtract from 1200 gives 175.\",\"Action\":\"calculator\",\"Action Input\":\"4*185 + 3*95\"}}"}}
+). Reply ONLY with plain text lines: Thought:, Action:, and Action Input:.
+
+--- Step 2 ---
+Thought: Compute total cost: 4*185 + 3*95 = 740 + 285 = 1025. Subtract from 1200 gives 175.  
+Action: calculator  
+Action Input: 4*185 + 3*95
+Observation: 1025
+
+--- Step 3 ---
+Thought: Subtract total cost from available amount: 1200 - 1025 = 175.  
+Action: finish  
+Action Input: 175
+
+[Finished in 3 steps]
