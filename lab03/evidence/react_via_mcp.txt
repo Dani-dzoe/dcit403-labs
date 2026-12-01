@@ -1,0 +1,26 @@
+Question: Do we have amoxicillin 500mg, and how much do 2 packs cost?
+==================================================
+
+--- Step 1 ---
+
+Observation: Format error. Include Thought:, Action:, and Action Input: on separate lines.
+
+--- Step 2 ---
+Thought: Need to check if amoxicillin 500mg is in stock.  
+Action: check_stock  
+Action Input: {"item":"amoxicillin","strength":"500mg"}
+Observation: {
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "form": "capsules (pack of 21)",
+  "quantity": "38",
+  "unit_price_ghs": "35.00",
+  "expiry_date": "2028-01-04"
+}
+
+--- Step 3 ---
+Thought: Stock shows amoxicillin 500mg capsules (pack of 21) available with 38 units in stock. Each pack costs 35.00 GHS.  
+Action: finish  
+Action Input: Yes, we have amoxicillin 500mg. Two packs would cost 70.00 GHS.
+
+[Finished in 3 steps]
