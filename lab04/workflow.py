@@ -1,11 +1,14 @@
 import os
 import re
 import time
+import litellm
 from pathlib import Path
 from typing import TypedDict
 from dotenv import load_dotenv
 from litellm import completion
 from langgraph.graph import StateGraph, START, END
+
+litellm.drop_params = True
 
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL")
@@ -38,7 +41,7 @@ def llm(system: str, user: str) -> str:
             {"role": "user", "content": user},
         ],
     )
-    return r.choices.message.content.strip()
+    return r.choices[0].message.content.strip()
 
 def classify(state: State) -> dict:
     sys_msg = (
@@ -106,8 +109,8 @@ def check(state: State) -> dict:
     )
     res = llm(sys_msg, f"Customer message: {state['complaint']}\n\nDraft reply:\n{state['reply']}")
     lines = res.splitlines()
-    verdict = "PASS" if lines and "PASS" in lines.upper() else "FAIL"
-    reason = lines if len(lines) > 1 else res
+    verdict = "PASS" if lines and "PASS" in lines[0].upper() else "FAIL"
+    reason = lines[1] if len(lines) > 1 else res
     return {"verdict": verdict, "check_reason": reason}
 
 def revise(state: State) -> dict:
